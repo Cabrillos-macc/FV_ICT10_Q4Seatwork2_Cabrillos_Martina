@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width,initial-scale=1" />
+        <title>Class list</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="https://pyscript.net/releases/2025.8.1/core.css" />
+        <script type="module" src="https://pyscript.net/releases/2025.8.1/core.js"></script>
+
+<style>
+    body {
+        font-family: 'Gill Sans', sans-serif;
+        background: #4f96c2;
+    }
+
+    .container {
+        width: 70%;
+        margin: auto;
+        margin-top: 40px;
+    }
+
+    .card {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin: 5px 0;
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 10px;
+    }
+
+    button {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+
+    .add-btn {
+        background: #4f96c2;
+    }
+
+    .show-btn {
+        background: #4f96c2;
+    }
+
+    .list-item {
+        padding: 5px;
+        border-bottom: 1px solid #ddd;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <h1 style="font-weight: bolder; color: #4f96c2; font-size: 60px;">Grade 10 Classmates System</h1>
+
+        <input id="name" placeholder="Enter Student Full Name (example: Cabrillos, Martina)">
+        <input id="section" placeholder="Enter Section (example: 10-Topaz)">
+        <input id="subject" placeholder="Enter Favorite Subject (example: Math)">
+
+        <div class="btn-group">
+            <button class="add-btn" onclick="addStudent()">Add Classmate</button>
+            <button class="show-btn" onclick="showList()">Show List</button>
+        </div>
+    </div>
+
+    <div class="card" id="listCard" style="display:none;">
+        <h3 style="color: #4f96c2; font-weight: bold;">10-Topaz Classmate List</h3>
+        <div id="list"></div>
+    </div>
+
+</div>
+
+<script>
+let classmates = [
+    {name:"Andes, Jake", section:"10-Topaz", subject:"Pysical Education"},
+    {name:"Ayala, Fil", section:"10-Topaz", subject:"Social Studies"},
+    {name:"Daed, Mary", section:"10-Topaz", subject:"Pysical Education"},
+    {name:"Damondamon, Gaby", section:"10-Topaz", subject:"Social Studies"},
+    {name:"De Jesus, Mike", section:"10-Topaz", subject:"Pysical Education"},
+];
+
+function addStudent() {
+    let name = document.getElementById("name").value;
+    let section = document.getElementById("section").value;
+    let subject = document.getElementById("subject").value;
+
+    if(name && section && subject) {
+        classmates.push({name, section, subject});
+
+        document.getElementById("name").value = "";
+        document.getElementById("section").value = "";
+        document.getElementById("subject").value = "";
+    }
+}
+
+function showList() {
+    let listCard = document.getElementById("listCard");
+    let list = document.getElementById("list");
+
+    list.innerHTML = "";
+
+    for (let c of classmates) {
+        list.innerHTML += `
+            <div class="list-item">
+                ${c.name} | ${c.section} | ${c.subject}
+            </div>
+        `;
+    }
+
+    listCard.style.display = "block";
+}
+</script>
+
+
+</body>
+</html>
